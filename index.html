@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YousefElzahaby — Logo Design</title>
+  <meta name="description" content="Distinctive logo design for brands that refuse to blend in."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --surface2: #1f1f1f;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(200,169,110,0.5);
+      --text: #f0ece4;
+      --muted: #888;
+      --accent: #c8a96e;
+      --accent-dim: rgba(200,169,110,0.12);
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 5rem;
+    }
+
+    .logo-name {
+      font-family: var(--ff-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: .5px;
+    }
+
+    .logo-name span { color: var(--accent); }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .5px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--accent);
+      border: 0.5px solid var(--accent);
+      padding: 9px 22px;
+      border-radius: 40px;
+      cursor: pointer;
+      background: transparent;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+      letter-spacing: .3px;
+    }
+
+    .nav-cta:hover { background: var(--accent); color: #0e0e0e; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 0 0 5rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(42px, 7vw, 78px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 32px;
+      background: var(--accent);
+      color: #0e0e0e;
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: .3px;
+      transition: opacity .2s;
+    }
+
+    .btn-primary:hover { opacity: .85; }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 13px 32px;
+      border: 0.5px solid var(--border);
+      color: var(--muted);
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 300;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: .3px;
+      transition: border-color .2s, color .2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 5rem;
+      animation: fadeUp .8s .15s ease both;
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: .5px;
+    }
+
+    /* ── FILTERS ── */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .filter-btn {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: .5px;
+      padding: 8px 18px;
+      border-radius: 40px;
+      border: 0.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: #0e0e0e; border-color: var(--accent); font-weight: 500; }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 6rem;
+      animation: fadeUp .8s .25s ease both;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .25s, border-color .25s;
+      position: relative;
+    }
+
+    .card:hover { transform: translateY(-6px); border-color: var(--border-hover); }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* replace these with your own <img> tags */
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-img .placeholder-svg {
+      width: 70%;
+      height: 70%;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(200,169,110,0.08);
+      opacity: 0;
+      transition: opacity .25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card:hover .card-overlay { opacity: 1; }
+
+    .card-overlay span {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 0.5px solid var(--accent);
+      padding: 8px 20px;
+      border-radius: 40px;
+    }
+
+    .card-info { padding: 16px 18px 18px; border-top: 0.5px solid var(--border); }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .card-price {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .card.hidden { display: none; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+      padding: 3.5rem;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .about-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: var(--surface2);
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-avatar-initials {
+      font-family: var(--ff-display);
+      font-size: 56px;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -2px;
+    }
+
+    .about-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .about h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .about h2 em { font-style: italic; color: var(--accent); }
+
+    .about p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 0.5px solid rgba(200,169,110,0.3);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { margin-bottom: 6rem; animation: fadeUp .8s .35s ease both; }
+
+    .section-header { text-align: center; margin-bottom: 3rem; }
+
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .section-sub {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: .75rem;
+      line-height: 1.7;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .field-col { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      font-family: var(--ff-body);
+      font-size: 14px;
+      font-weight: 300;
+      padding: 12px 16px;
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface2);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+      appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: #555; }
+
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+
+    select option { background: var(--surface2); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #0e0e0e;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--ff-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: .3px;
+      transition: opacity .2s;
+      margin-top: 6px;
+    }
+
+    .submit-btn:hover { opacity: .88; }
+    .submit-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    .form-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-weight: 300;
+    }
+
+    .form-note a { color: var(--accent); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 2.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-name {
+      font-family: var(--ff-display);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .footer-name span { color: var(--accent); }
+
+    .footer-copy {
+      font-size: 12px;
+      font-weight: 300;
+      color: #444;
+    }
+
+    .footer-email {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-email:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+      .about-avatar { max-width: 140px; }
+      .field-row { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .contact-box { padding: 2rem 1.25rem; }
+      nav { padding: 1.5rem 0 2rem; }
+      .nav-links a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo-name">Yousef<span>.</span>Elzahaby</span>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Start a project</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Logo Design &amp; Brand Identity</p>
+    <h1>Your brand's first word<br>should be <em>unforgettable</em></h1>
+    <p>I craft marks that carry weight — logos that don't just look good, but mean something to the people who see them.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-ghost">Let's talk</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Brands designed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Custom work</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Response time</div>
+    </div>
+  </div>
+
+  <!-- WORK / GALLERY -->
+  <div id="work">
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filter(this,'all')">All work</button>
+      <button class="filter-btn" onclick="filter(this,'minimal')">Minimal</button>
+      <button class="filter-btn" onclick="filter(this,'wordmark')">Wordmark</button>
+      <button class="filter-btn" onclick="filter(this,'emblem')">Emblem</button>
+      <button class="filter-btn" onclick="filter(this,'abstract')">Abstract</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- CARD 1 — replace card-img content with your own <img src="..."> -->
+      <div class="card" data-cat="minimal">
+        <div class="card-img" style="background:#1a1a1a;">
+          <!-- REPLACE THIS SVG WITH: <img src="your-logo-1.jpg" alt="Meridian Co."> -->
+          <svg class="placeholder-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="30" stroke="#c8a96e" stroke-width="1.5"/>
+            <line x1="60" y1="30" x2="60" y2="90" stroke="#c8a96e" stroke-width="1.5"/>
+            <line x1="30" y1="60" x2="90" y2="60" stroke="#c8a96e" stroke-width="1.5"/>
+          </svg>
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Meridian Co.</div>
+          <div class="card-meta">
+            <span class="card-tag">Minimal · Symbol</span>
+            <span class="card-price">From $350</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card" data-cat="wordmark">
+        <div class="card-img" style="background:#0d1b2a;">
+          <!-- REPLACE THIS SVG WITH: <img src="your-logo-2.jpg" alt="Vale Studio"> -->
+          <svg class="placeholder-svg" viewBox="0 0 160 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="8" y="44" font-family="Georgia,serif" font-size="38" font-weight="600" fill="#e8f0fb" letter-spacing="-2">VALE</text>
+            <rect x="8" y="50" width="72" height="1.5" fill="#c8a96e"/>
+          </svg>
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Vale Studio</div>
+          <div class="card-meta">
+            <span class="card-tag">Wordmark · Serif</span>
+            <span class="card-price">From $280</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card" data-cat="emblem">
+        <div class="card-img" style="background:#0a0a0a;">
+          <!-- REPLACE THIS SVG WITH: <img src="your-logo-3.jpg" alt="Ord & Co."> -->
+          <svg class="placeholder-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="60,18 96,38 96,82 60,102 24,82 24,38" stroke="#c8a96e" stroke-width="1.5" fill="none"/>
+            <polygon points="60,30 84,44 84,76 60,90 36,76 36,44" stroke="#c8a96e" stroke-width=".6" fill="none" opacity=".4"/>
+            <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="600" fill="#c8a96e" letter-spacing="2.5">ORD</text>
+          </svg>
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Ord &amp; Co.</div>
+          <div class="card-meta">
+            <span class="card-tag">Emblem · Luxury</span>
+            <span class="card-price">From $520</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="card" data-cat="abstract">
+        <div class="card-img" style="background:#0f1a12;">
+          <!-- REPLACE THIS SVG WITH: <img src="your-logo-4.jpg" alt="Arco Wellness"> -->
+          <svg class="placeholder-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 85 Q60 25 85 85" stroke="#c8a96e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M25 65 Q60 10 95 65" stroke="#5dcaa5" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".5"/>
+            <circle cx="60" cy="90" r="4" fill="#c8a96e"/>
+          </svg>
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Arco Wellness</div>
+          <div class="card-meta">
+            <span class="card-tag">Abstract · Organic</span>
+            <span class="card-price">From $390</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="card" data-cat="minimal">
+        <div class="card-img" style="background:#141414;">
+          <!-- REPLACE THIS SVG WITH: <img src="your-logo-5.jpg" alt="Kerne Labs"> -->
+          <svg class="placeholder-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="36" y="36" width="48" height="48" stroke="#c8a96e" stroke-width="1.5" fill="none"/>
+            <rect x="50" y="50" width="20" height="20" fill="#c8a96e"/>
+          </svg>
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Kerne Labs</div>
+          <div class="card-meta">
+            <span class="card-tag">Minimal · Tech</span>
+            <span class="card-price">From $310</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="card" data-cat="wordmark">
+        <div class="card-img" style="background:#10101a;">
+          <!-- REPLACE THIS SVG WITH: <img src="your-logo-6.jpg" alt="Lune Agency"> -->
+          <svg class="placeholder-svg" viewBox="0 0 160 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="80" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#f0ece4" letter-spacing="10">LUNE</text>
+            <circle cx="80" cy="57" r="3.5" fill="#c8a96e"/>
+          </svg>
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Lune Agency</div>
+          <div class="card-meta">
+            <span class="card-tag">Wordmark · Dark</span>
+            <span class="card-price">From $295</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about" id="about">
+    <div>
+      <div class="about-avatar">
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="Yousef Elzahaby" style="width:100%;height:100%;object-fit:cover;border-radius:12px"> -->
+        <span class="about-avatar-initials">YE</span>
+      </div>
+    </div>
+    <div>
+      <p class="about-eyebrow">About me</p>
+      <h2>A designer obsessed<br>with <em>lasting marks</em></h2>
+      <p>I'm Yousef Elzahaby — a logo designer who believes a great mark isn't just visual, it's a promise. I work with founders, studios, and businesses who understand that identity is the first impression that never leaves.</p>
+      <p>Every project starts with a conversation and ends with a brand that feels inevitable — like it could never have looked any other way.</p>
+      <div class="about-tags">
+        <span class="tag">Logo design</span>
+        <span class="tag">Brand identity</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Visual systems</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-eyebrow">Start a project</p>
+      <h2 class="section-title">Tell me about your <em>brand</em></h2>
+      <p class="section-sub">I'll get back to you within 24 hours.</p>
+    </div>
+
+    <div class="contact-box">
+      <!--
+        FORMSPREE SETUP (5 min):
+        1. Go to https://formspree.io and sign up free
+        2. Create a new form → copy your form ID (looks like: xpzgkwqr)
+        3. Replace YOUR_FORM_ID below with that ID
+        4. Formspree will email all submissions to yousef.elzahaby265@gmail.com
+      -->
+      <form action="https://formspree.io/f/7ODSXT5fLDW" method="POST" id="contact-form">
+        <input type="hidden" name="_replyto" value="yousef.elzahaby265@gmail.com"/>
+        <input type="hidden" name="_subject" value="New logo inquiry from portfolio"/>
+
+        <div class="field-row">
+          <div>
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Sarah Chen" required/>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="sarah@brand.com" required/>
+          </div>
+        </div>
+
+        <div class="field-col">
+          <label for="company">Company / project name</label>
+          <input type="text" id="company" name="company" placeholder="Acme Inc."/>
+        </div>
+
+        <div class="field-col">
+          <label for="style">Style direction</label>
+          <select id="style" name="style">
+            <option value="">Pick one...</option>
+            <option>Minimal &amp; modern</option>
+            <option>Bold &amp; geometric</option>
+            <option>Luxury &amp; refined</option>
+            <option>Playful &amp; friendly</option>
+            <option>Abstract &amp; conceptual</option>
+            <option>Not sure — open to ideas</option>
+          </select>
+        </div>
+
+        <div class="field-col">
+          <label for="message">Tell me about your vision</label>
+          <textarea id="message" name="message" rows="4" placeholder="What do you do, who is your audience, and what feeling should the logo evoke?" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">Send inquiry</button>
+        <p class="form-note">Your message goes directly to <a href="mailto:yousef.elzahaby265@gmail.com">yousef.elzahaby265@gmail.com</a></p>
+      </form>
+
+      <div id="form-success" style="display:none;text-align:center;padding:2rem 0;">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:#c8a96e;margin-bottom:.75rem;">Message sent.</p>
+        <p style="font-size:14px;font-weight:300;color:#888;">I'll be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Yousef<span>.</span>Elzahaby</span>
+    <a href="mailto:yousef.elzahaby265@gmail.com" class="footer-email">yousef.elzahaby265@gmail.com</a>
+    <span class="footer-copy">&copy; 2026 — All rights reserved</span>
+  </footer>
+
+</div>
+
+<script>
+  function filter(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+    });
+  }
+
+  // Formspree AJAX submission (no page redirect)
+  const form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('form-success').style.display = 'block';
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Send inquiry';
+          alert('Something went wrong. Please email me directly.');
+        }
+      } catch(err) {
+        btn.disabled = false;
+        btn.textContent = 'Send inquiry';
+        alert('Something went wrong. Please email me directly.');
+      }
+    });
+  }
+
+  // Scroll-triggered fade-in for cards
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity .5s ${i * 0.08}s ease, transform .5s ${i * 0.08}s ease, border-color .25s`;
+    observer.observe(card);
+  });
+</script>
+
+</body>
+</html>
